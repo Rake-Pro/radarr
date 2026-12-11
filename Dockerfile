@@ -3,7 +3,7 @@
 # Radarr v6 on the shared Alpine base, rootless from the first process.
 # Upstream ships a self-contained .NET build (runtime inside the tarball), so
 # the image only adds the native libraries that runtime loads.
-FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:8e660bf9e35e5c3804ec5bac269a6cb33450d44c7643f531528fa5e2dc8c87db AS fetch
+FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:ae35f4dc6176b30b4f3c5b34d41d9dc499a2c0b86fabac58ed7fd8e9a4a4783c AS fetch
 ARG VERSION="7.0.3.10918"
 ARG BRANCH="master"
 RUN apk add --no-cache curl \
@@ -15,7 +15,7 @@ RUN apk add --no-cache curl \
     && printf 'UpdateMethod=docker\nBranch=%s\nPackageVersion=%s\nPackageAuthor=[Rake-Pro](https://github.com/Rake-Pro)\n' "${BRANCH}" "${VERSION}" > /out/package_info \
     && chmod -R u=rwX,go=rX /out
 
-FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:8e660bf9e35e5c3804ec5bac269a6cb33450d44c7643f531528fa5e2dc8c87db
+FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:ae35f4dc6176b30b4f3c5b34d41d9dc499a2c0b86fabac58ed7fd8e9a4a4783c
 ARG VERSION
 LABEL org.opencontainers.image.source="https://github.com/Rake-Pro/radarr" \
       org.opencontainers.image.version="${VERSION}"
