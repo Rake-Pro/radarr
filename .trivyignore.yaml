@@ -11,9 +11,8 @@
 vulnerabilities:
   # --- 2026-11-06 release scan of v1.0.0 (Radarr upstream tarball) ------------
   # Every entry below is a NuGet library inside the self-contained upstream
-  # Radarr build (app/bin/*.deps.json): SixLabors.ImageSharp 3.1.12 and
-  # System.Security.Cryptography.Pkcs 8.0.1 are pinned by upstream's csproj and
-  # cannot be changed by repackaging. All HIGH, none CRITICAL. They retire with
+  # Radarr build (app/bin/*.deps.json): SixLabors.ImageSharp 3.1.12 is pinned by
+  # upstream's csproj and cannot be changed by repackaging. All HIGH, none CRITICAL. They retire with
   # the next major Radarr line (.NET 10); re-check the upstream csproj when an
   # entry expires and bump VERSION instead of renewing.
 
@@ -60,27 +59,4 @@ vulnerabilities:
       - app/bin/Radarr.SignalR.deps.json
       - app/bin/Radarr.deps.json
     statement: "Library bundled in the self-contained upstream Radarr release; not changeable by repackaging. Retires with the next major Radarr line. Bump VERSION and drop this entry, do not renew."
-    expired_at: 2027-02-28
-  - id: CVE-2026-84008
-    # System.Security.Cryptography.Pkcs 8.0.1 -> 10.0.13, 11.0.0-rc.2, 8.0.2, 9.0.21 (HIGH)
-    paths:
-      - app/bin/Radarr.Api.V3.deps.json
-      - app/bin/Radarr.Core.deps.json
-      - app/bin/Radarr.Host.deps.json
-      - app/bin/Radarr.Http.deps.json
-      - app/bin/Radarr.SignalR.deps.json
-    statement: "Library bundled in the self-contained upstream Radarr release; not changeable by repackaging. Retires with the next major Radarr line. Bump VERSION and drop this entry, do not renew."
-    expired_at: 2027-02-28
-
-  # --- 2026-12-14 rescan of v1.0.9 --------------------------------------------
-  # Same class as above: a NuGet library inside the self-contained upstream
-  # Radarr build. 7.0.3.10918 is the newest stable Radarr (7.1.x is pre-release).
-  - id: CVE-2026-128145
-    # Microsoft.Bcl.Cryptography 10.0.2 -> 10.0.16, 11.0.1 (HIGH, .NET denial of service)
-    paths:
-      - app/bin/Radarr.Api.V3.deps.json
-      - app/bin/Radarr.Host.deps.json
-      - app/bin/Radarr.Http.deps.json
-      - app/bin/Radarr.deps.json
-    statement: "Library bundled in the self-contained upstream Radarr release; not changeable by repackaging. Bump VERSION when a stable Radarr ships 10.0.16 or later and drop this entry, do not renew."
     expired_at: 2027-02-28
