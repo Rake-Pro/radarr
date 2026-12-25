@@ -4,7 +4,7 @@
 # Upstream ships a self-contained .NET build (runtime inside the tarball), so
 # the image only adds the native libraries that runtime loads.
 FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:b43089cace7198534cc8b5d30a7af246f14be435bb479e02d31f294d7c88d97b AS fetch
-ARG VERSION="7.0.3.10918"
+ARG VERSION="7.1.2.11103"
 ARG BRANCH="master"
 RUN apk add --no-cache curl \
     && mkdir -p /out/bin \
